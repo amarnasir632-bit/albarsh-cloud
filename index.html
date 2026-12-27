@@ -1,0 +1,69 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>البرش كلاود — ذكرياتنا</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#e8e2d6">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Cairo,Tajawal,system-ui,sans-serif}
+body{min-height:100vh;color:#3d3428;background:linear-gradient(170deg,#f3efe6 0%,#e9e2d3 45%,#dde3da 100%)}
+.bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
+.bg i:first-child{width:340px;height:340px;background:#e6d3ae;top:-110px;left:-90px}
+.bg i:last-child{width:300px;height:300px;background:#b9c8b4;bottom:40px;right:-110px}
+.wrap{position:relative;z-index:2;max-width:760px;margin:auto;padding:26px 18px 120px}
+.glass{background:rgba(255,255,255,.55);backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.75);border-radius:22px;box-shadow:0 8px 28px rgba(90,75,50,.12)}
+.glass-soft{background:rgba(255,255,255,.42);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.65);border-radius:18px}
+h1{font-size:30px;font-weight:800;color:#4a3b28}.sub{color:#7a6c58;font-size:14px;margin-top:2px}
+.search{width:100%;margin-top:16px;padding:14px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.75);
+background:rgba(255,255,255,.55);backdrop-filter:blur(14px);font-size:15px;color:#3d3428;outline:none}
+.search:focus{border-color:#b98d4f}
+.hero{overflow:hidden;margin-top:16px;position:relative;cursor:pointer}
+.hero img{width:100%;height:230px;object-fit:cover;display:block}
+.hero .cap{position:absolute;inset:auto 12px 12px 12px;padding:13px 16px;background:rgba(255,252,246,.72);
+backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.8);border-radius:18px}
+.kicker{color:#9a6b2f;font-weight:800;font-size:13px}.hero h2{font-size:23px;color:#3d2f1e}
+h3.sec{font-size:19px;margin:22px 2px 12px;color:#4a3b28}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{overflow:hidden;cursor:pointer}.card img{width:100%;height:128px;object-fit:cover;display:block}
+.card .b{padding:11px 14px}.card b{font-size:16px}.muted{color:#7a6c58;font-size:13px}
+.empty{padding:28px 20px;text-align:center;color:#7a6c58;line-height:1.9}
+.nav{position:fixed;z-index:5;bottom:16px;right:14px;left:14px;max-width:560px;margin:auto;display:flex;justify-content:space-around;align-items:center;
+padding:10px 6px;border-radius:26px;background:rgba(255,252,246,.68);backdrop-filter:blur(22px) saturate(1.2);
+border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 30px rgba(90,75,50,.18);font-size:12px;font-weight:700;color:#6b5b45}
+.nav button{background:none;border:0;font:inherit;color:inherit;text-align:center;padding:8px 10px;border-radius:16px;min-width:54px;cursor:pointer;min-height:48px}
+.nav .on{background:rgba(255,255,255,.95);color:#8a5f24}
+.nav .plus{background:#b98d4f;color:#fff;width:50px;height:50px;border-radius:50%;font-size:27px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(138,95,36,.35)}
+.ico{display:block;font-size:17px;line-height:1.15}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.chip{padding:8px 15px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.5);color:#6b5b45;min-height:40px}
+.chip.on{background:#fff;color:#8a5f24}
+.tl{border-right:2px solid rgba(185,141,79,.4);margin-right:8px;padding-right:18px}
+.tl .yr{font-weight:800;color:#8a5f24;margin:16px 0 10px;font-size:18px}
+.row{display:flex;gap:12px;padding:10px;margin-bottom:10px;align-items:center;cursor:pointer}
+.row img{width:64px;height:64px;border-radius:14px;object-fit:cover}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;padding:16px}
+.cal div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(255,255,255,.45);font-size:14px;position:relative}
+.cal .has{background:#fff;font-weight:800;color:#8a5f24;box-shadow:inset 0 0 0 2px #d9b878}
+.cal .today{outline:2px solid #b98d4f}
+.map{height:340px;position:relative;overflow:hidden;background:linear-gradient(160deg,#e7ead9,#dfe6d8 55%,#d3dfd6)}
+.pin{position:absolute;transform:translate(50%,-100%);text-align:center;cursor:pointer}
+.pin img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 16px rgba(90,75,50,.3)}
+.pin span{display:block;background:rgba(255,252,246,.85);backdrop-filter:blur(8px);border-radius:12px;padding:2px 9px;font-size:12px;font-weight:700;color:#5c4c36;margin-top:3px}
+dialog{border:0;border-radius:24px;padding:0;max-width:560px;width:calc(100% - 28px);background:#fbf8f1;color:#3d3428}
+dialog::backdrop{background:rgba(70,58,40,.35);backdrop-filter:blur(4px)}
+.dlg{padding:20px}.dlg img.big{width:100%;max-height:52vh;object-fit:cover;border-radius:16px}
+input,textarea,select{width:100%;padding:12px 14px;border-radius:14px;border:1px solid #ddd2bd;background:#fff;font:inherit;margin:6px 0 12px;color:#3d3428}
+.btn{background:#b98d4f;color:#fff;border:0;padding:13px 20px;border-radius:16px;font:inherit;font-weight:800;cursor:pointer;min-height:50px;width:100%}
+.btn.ghost{background:rgba(255,255,255,.6);color:#6b5b45;border:1px solid #e2d7c2;margin-top:9px}
+.comment{background:rgba(255,255,255,.65);border-radius:14px;padding:10px 13px;margin:8px 0;font-size:14px}
+.note{font-size:13px;color:#7a6c58;line-height:1.8}
+</style></head><body><div class="bg"><i></i><i></i></div>
+<main class="wrap">
+<header><h1>البرش كلاود</h1><p class="sub">ذكرياتنا محفوظة مع أصحابنا</p></header>
+<input class="search" id="q" placeholder="ابحث بالسنة، المكان، الألبوم، أو عنوان الذكرى…">
+<section id="view"></section>
+</main>
+<nav class="nav" id="nav"></nav>
+<dialog id="dlg"></dialog>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<script src="logic.js"></script><script src="app.js"></script>
+</body></html>

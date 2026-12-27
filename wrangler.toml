@@ -1,0 +1,13 @@
+# تجهيز فقط — لا نشر ولا دخول حساب بكري إلا بإذنه الصريح
+name = "albarsh-cloud"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "albarsh-cloud"
+database_id = "REPLACE_AFTER_BAKRI_APPROVAL"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "albarsh-cloud-photos"
