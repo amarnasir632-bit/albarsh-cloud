@@ -56,6 +56,12 @@ input,textarea,select{width:100%;padding:12px 14px;border-radius:14px;border:1px
 .btn.ghost{background:rgba(255,255,255,.6);color:#6b5b45;border:1px solid #e2d7c2;margin-top:9px}
 .comment{background:rgba(255,255,255,.65);border-radius:14px;padding:10px 13px;margin:8px 0;font-size:14px}
 .note{font-size:13px;color:#7a6c58;line-height:1.8}
+.login{max-width:420px;margin:9vh auto;padding:28px 24px;text-align:center}
+.login h1{margin-bottom:6px}.login input{text-align:center}
+.err{color:#a33;font-size:14px;min-height:20px;margin:4px 0}
+.mapwrap{overflow:hidden}.mapwrap svg{display:block;width:100%;height:auto}
+.loc{cursor:pointer}.loc text{font-size:13px;font-weight:800;fill:#4a3b28}
+.pin2{cursor:pointer}
 </style></head><body><div class="bg"><i></i><i></i></div>
 <main class="wrap">
 <header><h1>البرش كلاود</h1><p class="sub">ذكرياتنا محفوظة مع أصحابنا</p></header>
@@ -65,5 +71,5 @@ input,textarea,select{width:100%;padding:12px 14px;border-radius:14px;border:1px
 <nav class="nav" id="nav"></nav>
 <dialog id="dlg"></dialog>
 <input type="file" id="file" accept="image/*" multiple hidden>
-<script src="logic.js"></script><script src="photos.js"></script><script src="app.js"></script>
+<script src="logic.js"></script><script src="exif.js"></script><script src="app.js"></script>
 </body></html>
