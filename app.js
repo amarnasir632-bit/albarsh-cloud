@@ -27,14 +27,8 @@ async function dbDel(id){ const db=await dbp; if(!db){ lsSave(lsAll().filter(x=>
 function demoImg(c1,c2){ const s=`<svg xmlns='http://www.w3.org/2000/svg' width='800' height='520'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${c1}'/><stop offset='1' stop-color='${c2}'/></linearGradient></defs><rect width='800' height='520' fill='url(#g)'/><circle cx='620' cy='120' r='58' fill='rgba(255,255,255,.75)'/><path d='M0 380 Q200 280 400 360 T800 340 V520 H0Z' fill='rgba(90,75,50,.20)'/><path d='M0 440 Q220 360 440 430 T800 420 V520 H0Z' fill='rgba(90,75,50,.30)'/></svg>`;
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s); }
 async function seed(){
-  if ((await dbAll()).length) return;
-  const now = new Date(), y = now.getFullYear();
-  const demo = [
-    {title:'لمة البرش الأولى', album:'لمات البرش', place:'الخرطوم', date:new Date(y-5,now.getMonth(),now.getDate()).toISOString(), img:demoImg('#e8d5ae','#c9a86a')},
-    {title:'رحلة النيل', album:'رحلات', place:'أم درمان', date:new Date(y-2,4,14).toISOString(), img:demoImg('#cfe0d8','#8fb3a4')},
-    {title:'عيد ميلاد صاحبنا', album:'مناسبات', place:'بحري', date:new Date(y-1,9,3).toISOString(), img:demoImg('#ecd9c8','#cfa38a')},
-  ];
-  for (const d of demo) await dbPut({id:uid(), comments:[], likes:0, demo:true, ...d});
+  // إزالة الصور التجريبية القديمة من أجهزة زارت النسخة الأولى
+  for (const p of await dbAll()) if (p.demo) await dbDel(p.id);
 }
 
 // --- الرفع: EXIF زمن فقط + إعادة ترميز تحذف الموقع وكل EXIF ---
@@ -147,5 +141,8 @@ function uploadDialog(){
 
 $('#q').addEventListener('input', render);
 render();
-(async()=>{ try{ await seed(); photos=await dbAll(); }catch(e){ photos=[]; } render();
+(async()=>{ try{ await seed(); const mine=await dbAll();
+  const byId=new Map(mine.map(p=>[p.id,p]));
+  const mvp=(window.MVP_PHOTOS||[]).map(p=>byId.get(p.id)||p);
+  photos=[...mvp, ...mine.filter(p=>!p.mvp && !p.demo)]; }catch(e){ photos=window.MVP_PHOTOS||[]; } render();
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{}); })();
